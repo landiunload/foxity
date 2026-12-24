@@ -23,8 +23,8 @@ env:
   # Releases are built with this compiler and runners carry older ones, so CI
   # installs it: Linux from apt.llvm.org, Windows from the LLVM archives.
   LLVM_VERSION: '23'
-  LLVM_WINDOWS_RELEASE: 23.1.5
-  LLVM_WINDOWS_SHA256: b2be33385ddc86e83511417a060de927ae8b09d1f3017cc3cdce5c73cd5029d7
+  LLVM_WINDOWS_RELEASE: 23.1.7
+  LLVM_WINDOWS_SHA256: 525654af41500b4ead89a02f1657d23fc1351ffb3950a936155fd19bf77c5322
   ANDROID_NDK_VERSION: 30.0.16248370
 
 jobs:
@@ -373,10 +373,10 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 40
     env:
-      FOX_ANDROID_PLATFORM: android-37.0
+      FOX_ANDROID_PLATFORM: android-37.2
       FOX_BUILD_TOOLS: 37.0.0
-      FOX_CMDLINE_TOOLS: '23.0'
-      FOX_EMULATOR: 37.2.13
+      FOX_CMDLINE_TOOLS: '24.0'
+      FOX_EMULATOR: 37.3.10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -397,9 +397,9 @@ jobs:
           touch "$HOME/.android/emu-update-last-check.ini"
           echo "ANDROID_AVD_HOME=$RUNNER_TEMP/fox-avd" >> "$GITHUB_ENV"
           curl --fail --location --connect-timeout 20 --max-time 180 --retry 3 --retry-all-errors \
-            https://dl.google.com/android/repository/commandlinetools-linux-16111833_latest.zip \
+            https://dl.google.com/android/repository/commandlinetools-linux-17093898_latest.zip \
             --output "$RUNNER_TEMP/fox-sdk-tools.zip"
-          printf '0877a1d048fe4a24efe2eff536ca4223f7adeb58648bb81909d33c446918cfa8  %s\n' \
+          printf 'c71a5ad028f8cd0ed744b0876beb0007f93d082a7ba3e215685bb2b6420da9d3  %s\n' \
             "$RUNNER_TEMP/fox-sdk-tools.zip" | sha256sum --check -
           unzip -q "$RUNNER_TEMP/fox-sdk-tools.zip" -d "$RUNNER_TEMP/fox-sdk-tools"
           tools="$RUNNER_TEMP/fox-sdk-tools/cmdline-tools/bin"
@@ -423,9 +423,9 @@ jobs:
           test -f "$ndk/build/cmake/android.toolchain.cmake"
           echo "ANDROID_NDK_HOME=$ndk" >> "$GITHUB_ENV"
           curl --fail --location --connect-timeout 20 --max-time 180 --retry 3 --retry-all-errors \
-            https://dl.google.com/android/repository/emulator-linux_x64-16740729.zip \
+            https://dl.google.com/android/repository/emulator-linux_x64-16970787.zip \
             --output "$RUNNER_TEMP/fox-emulator.zip"
-          printf 'cbc7c3cfb83220b8a0f9c513fdab557712e74d339ec19ddffa43f23350ae9bdd  %s\n' \
+          printf 'a4405349d8a9c52136ab7861e5331dc40e85574bd91cb8889a298a2ff4c52e26  %s\n' \
             "$RUNNER_TEMP/fox-emulator.zip" | sha256sum --check -
           unzip -q "$RUNNER_TEMP/fox-emulator.zip" -d "$RUNNER_TEMP/fox-emulator"
           grep -Fx "Pkg.Revision=$FOX_EMULATOR" "$RUNNER_TEMP/fox-emulator/emulator/source.properties"
